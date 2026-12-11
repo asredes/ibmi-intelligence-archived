@@ -1,0 +1,1 @@
+{"format":"SYN-RESULT-V1","columns":[{"name":"SYN_OBJNAME","type":null},{"name":"SYN_OBJTYPE","type":null},{"name":"SYN_CREATED","type":null},{"name":"SYN_OBJLIB","type":null}],"rows":[["SYNPGM02","*PGM",null,"SYNLIBB"]],"sqlState":"01548","sqlCode":null,"warnings":[{"codeKind":"SQLSTATE","code":"01548","message":"SINTÉTICO: aviso de autorización"}],"errors":[]}

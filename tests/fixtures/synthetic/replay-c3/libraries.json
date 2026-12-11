@@ -1,0 +1,1 @@
+{"format":"SYN-RESULT-V1","columns":[{"name":"LIBRARY","type":"VARCHAR"},{"name":"TEXT","type":"VARCHAR"}],"rows":[["SYNLIBA","Biblioteca sintética A"],["SYNLIBX","Biblioteca sintética X"],["synlibl",""]],"sqlState":"00000","sqlCode":"0","warnings":[],"errors":[]}

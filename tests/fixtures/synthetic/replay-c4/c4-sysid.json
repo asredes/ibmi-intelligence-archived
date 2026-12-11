@@ -1,0 +1,1 @@
+{"format":"SYN-RESULT-V1","columns":[{"name":"SYN_SYSNAME","type":null},{"name":"SYN_SERIAL","type":null},{"name":"SYN_RDB","type":null}],"rows":[["SYNSYS01","SYN0001","SYNSYS01"]],"sqlState":"00000","sqlCode":null,"warnings":[],"errors":[]}

@@ -1,0 +1,1 @@
+{"format":"SYN-RESULT-V1","columns":[{"name":"OBJNAME","type":"VARCHAR"},{"name":"OBJTYPE","type":"VARCHAR"}],"rows":[["SYNPGMX1","*PGM"]],"sqlState":"01548","sqlCode":"0","warnings":[{"codeKind":"SQLSTATE","code":"01548","message":"SINTÉTICO: aviso de autorización"}],"errors":[]}

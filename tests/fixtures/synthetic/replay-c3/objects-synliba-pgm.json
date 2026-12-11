@@ -1,0 +1,1 @@
+{"format":"SYN-RESULT-V1","columns":[{"name":"OBJNAME","type":"VARCHAR"}],"rows":[],"sqlState":"42704","sqlCode":"-204","warnings":[],"errors":[{"codeKind":"SQLSTATE","code":"42704","message":"SINTÉTICO: obxecto non atopado"}]}

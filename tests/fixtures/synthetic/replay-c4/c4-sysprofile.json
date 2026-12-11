@@ -1,0 +1,1 @@
+{"format":"SYN-RESULT-V1","columns":[{"name":"SYN_RELEASE","type":null},{"name":"SYN_PTF_GROUP","type":null},{"name":"SYN_PTF_LEVEL","type":null},{"name":"SYN_PTF_STATUS","type":null},{"name":"SYN_JOB_CCSID","type":null}],"rows":[["SYNREL1","SYNGRP1","7","INSTALLED","284"],["SYNREL1","SYNGRP2","3",null,"284"]],"sqlState":"00000","sqlCode":null,"warnings":[],"errors":[]}

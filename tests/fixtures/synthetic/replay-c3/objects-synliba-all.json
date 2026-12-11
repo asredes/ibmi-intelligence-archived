@@ -1,0 +1,1 @@
+{"format":"SYN-RESULT-V1","columns":[{"name":"OBJNAME","type":"VARCHAR"},{"name":"OBJTYPE","type":"VARCHAR"},{"name":"OBJTEXT","type":"VARCHAR"},{"name":"OBJNAME","type":"VARCHAR"}],"rows":[["SYNPGM01","*PGM","","SYNPGM01"],["SYNFILE1","*FILE",null,"SYNFILE1"],["SYNPGM02","*PGM"," texto  con espazos ","synpgm02"]],"sqlState":"00000","sqlCode":"0","warnings":[],"errors":[]}

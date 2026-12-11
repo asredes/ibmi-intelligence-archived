@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  IBM i Application Intelligence - backend (monólito modular).
+  Pista L de ARCHITECTURE_PHASE_A_B v0.3 (B9.1): só local, sen conexión a IBM i.
+  Decisión D-7 (docs/decisions/I-1_IMPLEMENTATION_DECISIONS.md).
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>ibmi.intelligence</groupId>
+  <artifactId>ibmi-intelligence-backend</artifactId>
+  <version>0.1.0-SNAPSHOT</version>
+  <packaging>pom</packaging>
+
+  <modules>
+    <module>ibmi-domain</module>
+    <module>ibmi-application</module>
+    <module>ibmi-replay</module>
+    <module>ibmi-persistence-sqlite</module>
+    <module>ibmi-arch-tests</module>
+  </modules>
+
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+    <junit.version>5.11.3</junit.version>
+    <sqlite-jdbc.version>3.47.1.0</sqlite-jdbc.version>
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>ibmi.intelligence</groupId>
+        <artifactId>ibmi-domain</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.xerial</groupId>
+        <artifactId>sqlite-jdbc</artifactId>
+        <version>${sqlite-jdbc.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.junit</groupId>
+        <artifactId>junit-bom</artifactId>
+        <version>${junit.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <version>3.13.0</version>
+          <configuration>
+            <release>21</release>
+            <compilerArgs>
+              <arg>-Xlint:all</arg>
+            </compilerArgs>
+          </configuration>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-surefire-plugin</artifactId>
+          <version>3.5.2</version>
+          <configuration>
+            <!--
+              C3-R09: un módulo que non executa ningún test fai fallar o build ("No tests were executed!"), en vez de
+              pasar en silencio. Cubre o directorio de clases de test sen clases atopadas e as clases atopadas sen
+              ningún test (execución 1 de C3, I-1_C3_REPLAY_PROVIDER.md §13.1). Non fixa ningunha contaxe mínima.
+            -->
+            <failIfNoTests>true</failIfNoTests>
+          </configuration>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-resources-plugin</artifactId>
+          <version>3.3.1</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-jar-plugin</artifactId>
+          <version>3.4.2</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-install-plugin</artifactId>
+          <version>3.1.3</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-clean-plugin</artifactId>
+          <version>3.4.0</version>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-enforcer-plugin</artifactId>
+        <version>3.5.0</version>
+        <executions>
+          <execution>
+            <id>enforce-java-21</id>
+            <goals>
+              <goal>enforce</goal>
+            </goals>
+            <configuration>
+              <rules>
+                <requireJavaVersion>
+                  <version>[21,22)</version>
+                  <message>Este proxecto compila e próbase con Java 21 (D-7). Define JAVA_HOME cara a un JDK 21.</message>
+                </requireJavaVersion>
+              </rules>
+            </configuration>
+          </execution>
+          <!--
+            C1-A (I-1, Etapa C1): ningunha dependencia, directa ou transitiva e en calquera ámbito (tamén test),
+            pode ser un cliente ou conector de IBM i, SSH ou Mapepire. Documentado en
+            docs/implementation/I-1_C1_ARCHITECTURE_GUARDS.md. Probado con proxectos illados en ibmi-arch-tests.
+          -->
+          <execution>
+            <id>ban-ibmi-connectivity</id>
+            <goals>
+              <goal>enforce</goal>
+            </goals>
+            <configuration>
+              <rules>
+                <bannedDependencies>
+                  <searchTransitive>true</searchTransitive>
+                  <excludes>
+                    <exclude>net.sf.jt400</exclude>
+                    <exclude>com.ibm.*</exclude>
+                    <exclude>com.jcraft:jsch</exclude>
+                    <exclude>com.github.mwiede:jsch</exclude>
+                    <exclude>com.hierynomus:sshj</exclude>
+                    <exclude>org.apache.sshd</exclude>
+                    <!--
+                      Mapepire (C1-D4). Coordenadas comunicadas como verificadas pola usuaria o 2026-11-27:
+                      groupId io.github.mapepire-ibmi; artefactos mapepire-sdk e mapepire-jdbc.
+                      Bloquéase o groupId completo; os dous artefactos enuméranse ademais de forma explícita.
+                      O patrón por nome (*:*mapepire*) é unha protección adicional para outras coordenadas.
+                    -->
+                    <exclude>io.github.mapepire-ibmi</exclude>
+                    <exclude>io.github.mapepire-ibmi:mapepire-sdk</exclude>
+                    <exclude>io.github.mapepire-ibmi:mapepire-jdbc</exclude>
+                    <exclude>*:*mapepire*</exclude>
+                  </excludes>
+                  <message>C1-A: dependencia prohibida (cliente IBM i, SSH ou Mapepire). A pista L non pode depender de conectores de IBM i.</message>
+                </bannedDependencies>
+              </rules>
+            </configuration>
+          </execution>
+          <!--
+            C1-A: lista de dependencias permitidas en tempo de compilación e execución. Calquera dependencia nova de
+            produción ten que engadirse aquí de forma explícita (por exemplo, Jackson en ibmi-replay, F-8, na Etapa C3).
+            As dependencias de test non están limitadas por esta lista, pero si pola lista de prohibidas.
+          -->
+          <execution>
+            <id>allowlist-production-dependencies</id>
+            <goals>
+              <goal>enforce</goal>
+            </goals>
+            <configuration>
+              <rules>
+                <bannedDependencies>
+                  <searchTransitive>true</searchTransitive>
+                  <excludes>
+                    <exclude>*:*:*:*:compile</exclude>
+                    <exclude>*:*:*:*:runtime</exclude>
+                    <exclude>*:*:*:*:provided</exclude>
+                    <exclude>*:*:*:*:system</exclude>
+                  </excludes>
+                  <includes>
+                    <include>ibmi.intelligence</include>
+                    <include>org.xerial:sqlite-jdbc</include>
+                  </includes>
+                  <message>C1-A: dependencia de produción non incluída na lista aprobada. Engadila require unha decisión explícita.</message>
+                </bannedDependencies>
+              </rules>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

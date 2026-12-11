@@ -1,0 +1,30 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials/
+
+# Build outputs
+target/
+build/
+dist/
+node_modules/
+.gradle/
+.idea/
+.vscode/
+
+# Local databases and runtime data
+*.db
+*.sqlite
+*.sqlite3
+data/local/
+logs/
+*.log
+
+# OS/editor
+.DS_Store
+Thumbs.db
+*.swp

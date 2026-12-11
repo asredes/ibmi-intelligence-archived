@@ -1,0 +1,1 @@
+{"format":"SYN-RESULT-V1","columns":[{"name":"RELEASE","type":"VARCHAR"},{"name":"PTF_GROUP_LEVEL","type":null}],"rows":[["V7R4M0",null]],"sqlState":"00000","sqlCode":"0","warnings":[],"errors":[]}

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  C1-A: comprobacións de arquitectura (sen conexión a IBM i). Este módulo só contén tests.
+  Depende dos módulos de produción en ámbito test para examinar o seu bytecode compilado.
+  Ver docs/implementation/I-1_C1_ARCHITECTURE_GUARDS.md.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>ibmi.intelligence</groupId>
+    <artifactId>ibmi-intelligence-backend</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+  </parent>
+  <artifactId>ibmi-arch-tests</artifactId>
+  <name>ibmi-arch-tests</name>
+
+  <dependencies>
+    <dependency>
+      <groupId>ibmi.intelligence</groupId>
+      <artifactId>ibmi-domain</artifactId>
+      <version>${project.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>ibmi.intelligence</groupId>
+      <artifactId>ibmi-application</artifactId>
+      <version>${project.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>ibmi.intelligence</groupId>
+      <artifactId>ibmi-replay</artifactId>
+      <version>${project.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>ibmi.intelligence</groupId>
+      <artifactId>ibmi-persistence-sqlite</artifactId>
+      <version>${project.version}</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <configuration>
+          <systemPropertyVariables>
+            <!-- Instalación de Maven que executa este build: os proxectos de proba do enforcer usan a mesma. -->
+            <c1.maven.home>${maven.home}</c1.maven.home>
+            <!-- Repositorio local do usuario: só se usa como repositorio de lectura (maven.repo.local.tail). -->
+            <c1.user.local.repository>${settings.localRepository}</c1.user.local.repository>
+          </systemPropertyVariables>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

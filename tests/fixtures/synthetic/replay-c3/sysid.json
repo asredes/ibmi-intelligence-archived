@@ -1,0 +1,1 @@
+{"format":"SYN-RESULT-V1","columns":[{"name":"SYSTEM_NAME","type":"VARCHAR"},{"name":"SERIAL_NUMBER","type":"VARCHAR"},{"name":"LOCAL_RDB","type":"VARCHAR"}],"rows":[["SYNSYS01","SYN0001","SYNSYS01"]],"sqlState":"00000","sqlCode":"0","warnings":[],"errors":[]}

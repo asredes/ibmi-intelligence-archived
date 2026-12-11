@@ -1,0 +1,1 @@
+{"format":"SYN-RESULT-V1","columns":[{"name":"SYN_OBJNAME","type":null},{"name":"SYN_OBJTYPE","type":null},{"name":"SYN_CREATED","type":null},{"name":"SYN_OBJLIB","type":null}],"rows":[["SYNPGM05","*PGM",null,"SYNLIBX"]],"sqlState":"00000","sqlCode":null,"warnings":[],"errors":[]}
